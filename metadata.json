@@ -1,0 +1,7 @@
+{
+  "name": "Healthspan AI",
+  "description": "A voice-activated AI agent that converses about longevity and healthspan research, using real-time search to provide up-to-date medical news and citations.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
