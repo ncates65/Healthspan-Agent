@@ -35,7 +35,14 @@ export const performSearch = async (query: string): Promise<SearchResponse> => {
     });
 
     const text = response.text || "I found some information but couldn't summarize it.";
-    const groundingChunks = response.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
+    const chunks = response.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
+
+    const groundingChunks = chunks.map(chunk => ({
+      web: chunk.web ? {
+        uri: chunk.web.uri || '',
+        title: chunk.web.title || ''
+      } : undefined
+    }));
 
     return {
       text,
